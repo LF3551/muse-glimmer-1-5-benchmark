@@ -1,0 +1,155 @@
+{
+  "port": 8000,
+  "context": 131072,
+  "slots": 32,
+  "request": {
+    "reasoning_effort": "low"
+  },
+  "setups": [
+    {
+      "name": "meta-qad-q4k-speed",
+      "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "extra": [],
+      "only": [
+        "speed"
+      ]
+    },
+    {
+      "name": "meta-qad-q4k-dflash2-kvq8",
+      "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "draft_file": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "extra": [
+        "--spec-type",
+        "draft-dflash",
+        "--spec-draft-n-max",
+        "15",
+        "-ngld",
+        "999",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0"
+      ],
+      "only": [
+        "speed"
+      ]
+    },
+    {
+      "name": "meta-qad-q4k-dflash2-f16-64k",
+      "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "draft_file": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "context": 65536,
+      "slots": 16,
+      "extra": [
+        "--spec-type",
+        "draft-dflash",
+        "--spec-draft-n-max",
+        "15",
+        "-ngld",
+        "999"
+      ],
+      "only": [
+        "speed"
+      ],
+      "override": {
+        "speed": {
+          "concurrency": [
+            1,
+            4,
+            8,
+            16
+          ],
+          "rounds": 1,
+          "prompt_words": 1500,
+          "output_tokens": 512
+        }
+      }
+    },
+    {
+      "name": "ggml-q4km-speed",
+      "file": "Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+      "extra": [],
+      "only": [
+        "speed"
+      ]
+    },
+    {
+      "name": "qwen4-35b-q4km-hybrid",
+      "file": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "extra": [
+        "--moe-cache-fit",
+        "--reasoning",
+        "off",
+        "--lazy-mode",
+        "off"
+      ],
+      "only": [
+        "speed"
+      ],
+      "override": {
+        "request": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        }
+      }
+    },
+    {
+      "name": "meta-qad-q4k-quality",
+      "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "extra": [],
+      "only": [
+        "quality"
+      ]
+    },
+    {
+      "name": "ggml-q4km-quality",
+      "file": "Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+      "extra": [],
+      "only": [
+        "quality"
+      ]
+    },
+    {
+      "name": "meta-qad-q4k-high-quality",
+      "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "extra": [],
+      "only": [
+        "quality"
+      ],
+      "override": {
+        "request": {
+          "reasoning_effort": "high"
+        },
+        "quality": {
+          "questions": 1000,
+          "block": 20,
+          "seed": 42,
+          "max_tokens": 4096,
+          "concurrency": 24,
+          "limit": 100
+        }
+      }
+    }
+  ],
+  "speed": {
+    "concurrency": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "rounds": 1,
+    "prompt_words": 1500,
+    "output_tokens": 512
+  },
+  "quality": {
+    "questions": 1000,
+    "block": 20,
+    "seed": 42,
+    "max_tokens": 2048,
+    "concurrency": 32,
+    "limit": 400
+  }
+}
